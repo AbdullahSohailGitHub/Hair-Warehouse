@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Muhammad Waheed × Hair Warehouse Australia</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --pink:       #E91E8C;
+    --pink-lt:    #FF4DAD;
+    --pink-pale:  #FFF0F8;
+    --black:      #111111;
+    --dark:       #222222;
+    --mid:        #555555;
+    --light:      #888888;
+    --border:     #E8E8E8;
+    --white:      #FFFFFF;
+    --offwhite:   #FAFAFA;
+    --sans:       'Montserrat', sans-serif;
+    --serif:      'Playfair Display', Georgia, serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--white);
+    color: var(--dark);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── TOP BAR ───────────────────────────────── */
+  .topbar {
+    background: var(--black);
+    color: white;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .topbar span { color: var(--pink); margin: 0 8px; }
+
+  /* ── NAV ───────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 200;
+    background: white;
+    border-bottom: 3px solid var(--pink);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo-box {
+    background: var(--pink);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 6px 12px;
+    text-transform: uppercase;
+  }
+  .nav-logo-text {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--black);
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mid);
+    text-decoration: none;
+    padding-bottom: 4px;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-links a:hover { color: var(--pink); border-color: var(--pink); }
+
+  /* ── HERO ───────────────────────────────────── */
+  .hero {
+    background: var(--black);
+    color: white;
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 0;
+    min-height: 86vh;
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .hero-left {
+    padding: 80px 6% 80px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: 0; right: 0; bottom: 0;
+    width: 1px; background: rgba(255,255,255,0.08);
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--pink);
+    color: white;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 7px 16px;
+    margin-bottom: 28px;
+    width: fit-content;
+  }
+  .hero h1 {
+    font-family: var(--serif);
+    font-size: clamp(2.4rem, 4.5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    color: white;
+    margin-bottom: 24px;
+  }
+  .hero h1 .accent { color: var(--pink); font-style: italic; }
+  .hero-sub {
+    font-size: 0.92rem;
+    color: rgba(255,255,255,0.55);
+    max-width: 500px;
+    margin-bottom: 40px;
+    line-height: 1.9;
+    font-weight: 400;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--pink);
+    color: white;
+    padding: 15px 32px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    width: fit-content;
+  }
+  .hero-cta:hover { background: var(--pink-lt); transform: translateY(-2px); }
+  .hero-right {
+    background: #1a1a1a;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 40px;
+    gap: 20px;
+    border-left: 1px solid rgba(255,255,255,0.06);
+  }
+  .hero-stat {
+    background: #222;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-left: 3px solid var(--pink);
+    padding: 22px 24px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .hero-stat:hover { background: #272727; }
+  .hero-stat-num {
+    font-family: var(--serif);
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--pink);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .hero-stat-lbl { font-size: 0.78rem; font-weight: 600; color: white; margin-bottom: 2px; }
+  .hero-stat-sub { font-size: 0.72rem; color: rgba(255,255,255,0.4); }
+
+  /* ── PINK BANNER ────────────────────────────── */
+  .pink-banner {
+    background: var(--pink);
+    padding: 18px 5%;
+    display: flex; align-items: center; justify-content: center; gap: 40px;
+    flex-wrap: wrap;
+  }
+  .pb-item {
+    display: flex; align-items: center; gap: 10px;
+    color: white;
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .pb-item svg { flex-shrink: 0; }
+
+  /* ── SECTION ────────────────────────────────── */
+  section { padding: 88px 5%; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--pink);
+    border-bottom: 2px solid var(--pink);
+    padding-bottom: 4px;
+    margin-bottom: 18px;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--black);
+    margin-bottom: 18px;
+  }
+  .section-title em { font-style: italic; color: var(--pink); }
+  .section-body {
+    font-size: 0.9rem; color: var(--mid);
+    max-width: 560px; line-height: 1.85; font-weight: 400;
+  }
+
+  /* ── UNDERSTAND ─────────────────────────────── */
+  .understand { background: var(--offwhite); }
+  .understand-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 52px;
+  }
+  .u-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-top: 3px solid transparent;
+    padding: 32px 28px;
+    transition: border-top-color 0.25s, box-shadow 0.25s, transform 0.2s;
+  }
+  .u-card:hover {
+    border-top-color: var(--pink);
+    box-shadow: 0 8px 32px rgba(233,30,140,0.08);
+    transform: translateY(-3px);
+  }
+  .u-icon {
+    width: 44px; height: 44px;
+    background: var(--pink-pale);
+    border: 1px solid rgba(233,30,140,0.15);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+  }
+  .u-card h3 {
+    font-size: 0.95rem; font-weight: 700;
+    color: var(--black); margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .u-card p { font-size: 0.84rem; color: var(--mid); line-height: 1.75; }
+
+  /* ── PLAN ───────────────────────────────────── */
+  .plan { background: white; }
+  .phases { margin-top: 52px; display: flex; flex-direction: column; gap: 0; }
+  .phase {
+    display: grid; grid-template-columns: 200px 1fr;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    transition: background 0.2s;
+  }
+  .phase:last-child { border-bottom: 1px solid var(--border); }
+  .phase:hover { background: var(--pink-pale); }
+  .phase-label {
+    background: var(--black);
+    padding: 32px 28px;
+    border-right: 1px solid rgba(255,255,255,0.06);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .phase-week {
+    font-size: 0.62rem; font-weight: 800;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 6px;
+  }
+  .phase-name {
+    font-family: var(--serif);
+    font-size: 1.4rem; font-weight: 700;
+    color: white; line-height: 1.1;
+  }
+  .phase-content { padding: 32px 36px; }
+  .phase-content h3 {
+    font-size: 0.92rem; font-weight: 700;
+    color: var(--black); margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .phase-content p { font-size: 0.84rem; color: var(--mid); line-height: 1.75; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .tag {
+    font-size: 0.65rem; font-weight: 700;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--pink);
+    background: var(--pink-pale);
+    border: 1px solid rgba(233,30,140,0.2);
+    padding: 4px 12px;
+  }
+
+  /* ── PROOF ──────────────────────────────────── */
+  .proof { background: var(--offwhite); }
+  .proof-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px; margin-top: 52px;
+  }
+  .proof-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 32px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.25s, transform 0.25s;
+  }
+  .proof-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--pink);
+  }
+  .proof-card:hover { box-shadow: 0 10px 36px rgba(0,0,0,0.08); transform: translateY(-4px); }
+  .proof-url {
+    font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 10px;
+  }
+  .proof-card h3 {
+    font-size: 0.92rem; font-weight: 700;
+    color: var(--black); margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.03em; line-height: 1.4;
+  }
+  .proof-card p { font-size: 0.82rem; color: var(--mid); line-height: 1.72; }
+  .proof-result {
+    margin-top: 16px; padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem; font-weight: 600; color: var(--dark);
+    display: flex; align-items: flex-start; gap: 6px;
+  }
+  .proof-result::before { content: '✓'; color: var(--pink); flex-shrink: 0; }
+
+  /* ── WHY PINK BG ─────────────────────────────── */
+  .why { background: var(--pink); color: white; }
+  .why .section-tag { color: rgba(255,255,255,0.75); border-color: rgba(255,255,255,0.4); }
+  .why .section-title { color: white; }
+  .why .section-title em { color: var(--black); }
+  .why .section-body { color: rgba(255,255,255,0.75); }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2px; margin-top: 52px;
+  }
+  .why-card {
+    background: rgba(0,0,0,0.15);
+    padding: 32px 28px;
+    border: 1px solid rgba(255,255,255,0.1);
+    transition: background 0.2s;
+  }
+  .why-card:hover { background: rgba(0,0,0,0.25); }
+  .why-card h3 {
+    font-size: 0.88rem; font-weight: 700;
+    color: white; margin-bottom: 8px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .why-card p { font-size: 0.82rem; color: rgba(255,255,255,0.7); line-height: 1.75; }
+  .why-num {
+    font-family: var(--serif);
+    font-size: 2rem; font-weight: 700;
+    color: rgba(0,0,0,0.3); line-height: 1;
+    margin-bottom: 14px;
+  }
+
+  /* ── FREE OFFER ─────────────────────────────── */
+  .offer { background: var(--black); color: white; }
+  .offer .section-tag { color: var(--pink); border-color: var(--pink); }
+  .offer .section-title { color: white; }
+  .offer .section-title em { color: var(--pink); }
+  .offer .section-body { color: rgba(255,255,255,0.5); }
+  .offer-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 20px; margin-top: 52px;
+  }
+  .offer-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 36px 28px;
+    position: relative; overflow: hidden;
+    transition: border-color 0.25s;
+  }
+  .offer-card:hover { border-color: var(--pink); }
+  .offer-icon {
+    font-size: 2rem; margin-bottom: 16px; display: block;
+  }
+  .offer-card h3 {
+    font-size: 0.9rem; font-weight: 700;
+    color: white; margin-bottom: 10px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .offer-card p { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.75; }
+  .offer-badge {
+    position: absolute; top: 20px; right: 20px;
+    background: var(--pink);
+    color: white; font-size: 0.6rem;
+    font-weight: 800; letter-spacing: 0.12em;
+    text-transform: uppercase; padding: 4px 10px;
+  }
+
+  /* ── CTA ─────────────────────────────────────── */
+  .cta-sec {
+    background: var(--pink-pale);
+    border-top: 4px solid var(--pink);
+    text-align: center;
+    padding: 100px 5%;
+  }
+  .cta-sec .section-tag { display: block; text-align: center; }
+  .cta-sec .section-title { max-width: 680px; margin: 0 auto 16px; }
+  .cta-sec .section-body { margin: 0 auto 40px; text-align: center; }
+  .cta-big {
+    display: inline-flex; align-items: center; gap: 12px;
+    background: var(--pink);
+    color: white; padding: 18px 48px;
+    font-size: 0.78rem; font-weight: 800;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cta-big:hover { background: var(--black); transform: translateY(-2px); }
+  .cta-note {
+    margin-top: 18px;
+    font-size: 0.75rem; color: var(--light); font-weight: 500;
+  }
+  .question-box {
+    background: white;
+    border: 2px solid var(--pink);
+    padding: 28px 36px;
+    max-width: 680px; margin: 0 auto 48px;
+    text-align: left;
+  }
+  .question-box .qlabel {
+    font-size: 0.65rem; font-weight: 800;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--pink); margin-bottom: 10px;
+  }
+  .question-box p {
+    font-size: 0.9rem; font-weight: 600; color: var(--black); line-height: 1.6;
+  }
+
+  /* ── FOOTER ─────────────────────────────────── */
+  footer {
+    background: var(--black);
+    padding: 32px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 14px;
+    border-top: 3px solid var(--pink);
+  }
+  .footer-logo {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .footer-logo-box {
+    background: var(--pink);
+    color: white; font-size: 0.65rem;
+    font-weight: 800; letter-spacing: 0.08em;
+    padding: 5px 10px; text-transform: uppercase;
+  }
+  .footer-logo-text {
+    font-size: 0.72rem; font-weight: 700;
+    color: white; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  footer p { font-size: 0.72rem; color: rgba(255,255,255,0.3); }
+
+  /* ── REVEAL ─────────────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ─────────────────────────────── */
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .understand-grid,
+    .why-grid,
+    .offer-grid,
+    .proof-grid { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 120px 1fr; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  Proposal for Hair Warehouse Australia<span>×</span>Prepared by Muhammad Waheed<span>×</span>Certified Shopify Expert
+</div>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <div class="nav-logo-box">MW</div>
+    <span class="nav-logo-text">Shopify Expert Proposal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#understand">Understanding</a></li>
+    <li><a href="#plan">Build Plan</a></li>
+    <li><a href="#proof">Proof</a></li>
+    <li><a href="#cta">Book a Call</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Upwork Proposal — Shopify Build</div>
+    <h1>Hair Warehouse Australia<br>deserves a store as<br><span class="accent">professional</span><br>as its brand.</h1>
+    <p class="hero-sub">Loyalty programs. Subscriptions. Trade pricing. Google ecosystem. Built together from day one — not patched together as afterthoughts six months after launch.</p>
+    <a class="hero-cta" href="#cta">Book Free 30-Min Call →</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat reveal">
+      <div class="hero-stat-num">15+</div>
+      <div class="hero-stat-lbl">Years on Shopify</div>
+      <div class="hero-stat-sub">Certified Expert since day one</div>
+    </div>
+    <div class="hero-stat reveal">
+      <div class="hero-stat-num">190+</div>
+      <div class="hero-stat-lbl">Stores Delivered</div>
+      <div class="hero-stat-sub">Beauty, fashion, health &amp; wellness</div>
+    </div>
+    <div class="hero-stat reveal">
+      <div class="hero-stat-num">2 mo</div>
+      <div class="hero-stat-lbl">Free Maintenance</div>
+      <div class="hero-stat-sub">Included on every project</div>
+    </div>
+    <div class="hero-stat reveal">
+      <div class="hero-stat-num">AU</div>
+      <div class="hero-stat-lbl">Market Experience</div>
+      <div class="hero-stat-sub">marais.com.au — live proof</div>
+    </div>
+  </div>
+</section>
+
+<!-- PINK BANNER -->
+<div class="pink-banner">
+  <div class="pb-item">
+    <svg width="16" height="16" fill="white" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    Dual B2C + Trade Architecture
+  </div>
+  <div class="pb-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    Loyalty + Subscription Native Build
+  </div>
+  <div class="pb-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+    Full Google Ecosystem Integration
+  </div>
+  <div class="pb-item">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+    Klaviyo Email Flows Included
+  </div>
+</div>
+
+<!-- UNDERSTAND -->
+<section class="understand" id="understand">
+  <div class="reveal">
+    <div class="section-tag">What I understand about your project</div>
+    <h2 class="section-title">This isn't a simple store build.<br><em>It's four systems in one.</em></h2>
+    <p class="section-body">You're building a professional platform for hair and beauty professionals and consumers — with loyalty, subscriptions, trade pricing, and Google all running in parallel. I've mapped exactly what that requires.</p>
+  </div>
+  <div class="understand-grid">
+    <div class="u-card reveal">
+      <div class="u-icon">💇</div>
+      <h3>Dual Audience Architecture</h3>
+      <p>Consumer and salon trade customers need different pricing, different product access, and different checkout logic — all on the same Shopify store. This is an architecture decision, not a settings toggle.</p>
+    </div>
+    <div class="u-card reveal">
+      <div class="u-icon">🎁</div>
+      <h3>Loyalty Program</h3>
+      <p>Loyalty that drives repeat purchase — not just a badge in the nav. Reward triggers connected to Klaviyo post-purchase flows so points actually convert back to revenue.</p>
+    </div>
+    <div class="u-card reveal">
+      <div class="u-icon">🔄</div>
+      <h3>Subscription Model</h3>
+      <p>Native Shopify subscription logic with transparent UX — not a clunky third-party widget overlay. Clean cycle management means fewer cancellations and better LTV.</p>
+    </div>
+    <div class="u-card reveal">
+      <div class="u-icon">📊</div>
+      <h3>Full Google Ecosystem</h3>
+      <p>Merchant Center, GA4, Tag Manager, SEO foundations — all wired in from day one, not retrofitted after launch when your data is already dirty.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section class="plan" id="plan">
+  <div class="reveal">
+    <div class="section-tag">Delivery roadmap</div>
+    <h2 class="section-title">Eight weeks.<br><em>Zero surprises.</em></h2>
+    <p class="section-body">Your brand identity and homepage design are already approved — we skip discovery and go straight to build. Here's what happens, in order.</p>
+  </div>
+  <div class="phases">
+    <div class="phase reveal">
+      <div class="phase-label">
+        <div class="phase-week">Weeks 1–2</div>
+        <div class="phase-name">Phase One</div>
+      </div>
+      <div class="phase-content">
+        <h3>Theme Build from Approved Design</h3>
+        <p>Convert your approved homepage into a custom Shopify theme — mobile-first, pixel-accurate. Consumer vs. trade pricing logic wired into product and collection pages. Navigation structured for both audiences from the start.</p>
+        <div class="tags">
+          <span class="tag">Custom Theme</span>
+          <span class="tag">B2C + Trade Pricing</span>
+          <span class="tag">Mobile-First</span>
+          <span class="tag">Brand Handover</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase reveal">
+      <div class="phase-label">
+        <div class="phase-week">Weeks 3–5</div>
+        <div class="phase-name">Phase Two</div>
+      </div>
+      <div class="phase-content">
+        <h3>Loyalty, Subscriptions &amp; Klaviyo</h3>
+        <p>Loyalty integration with reward triggers tied to purchase events. Subscription model with native UX — transparent cycle management, no clunky overlays. Klaviyo flows: welcome, post-purchase, trade-specific sequences, and subscription renewal reminders.</p>
+        <div class="tags">
+          <span class="tag">Loyalty Program</span>
+          <span class="tag">Subscriptions</span>
+          <span class="tag">Klaviyo Flows</span>
+          <span class="tag">Retention Logic</span>
+        </div>
+      </div>
+    </div>
+    <div class="phase reveal">
+      <div class="phase-label">
+        <div class="phase-week">Weeks 6–8</div>
+        <div class="phase-name">Phase Three</div>
+      </div>
+      <div class="phase-content">
+        <h3>Google Ecosystem, SEO &amp; QA</h3>
+        <p>Full Merchant Center product feed, GA4 + Tag Manager configuration, structured data markup, and technical SEO foundations. Cross-device QA, performance audit, and full launch prep with documentation handover.</p>
+        <div class="tags">
+          <span class="tag">Google Merchant</span>
+          <span class="tag">GA4 + GTM</span>
+          <span class="tag">Technical SEO</span>
+          <span class="tag">QA + Launch</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF -->
+<section class="proof" id="proof">
+  <div class="reveal">
+    <div class="section-tag">Relevant work</div>
+    <h2 class="section-title">Stores that prove<br><em>I've done this before.</em></h2>
+  </div>
+  <div class="proof-grid">
+    <div class="proof-card reveal">
+      <div class="proof-url">marais.com.au</div>
+      <h3>Australian Market — Dual Audience Commerce</h3>
+      <p>Built for the Australian market with B2C and trade customer architecture — the closest parallel to Hair Warehouse. Consumer and wholesale pricing coexisting cleanly on one Shopify store.</p>
+      <div class="proof-result">Dual pricing · Australian compliance · Trade accounts</div>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-url">fieracosmetics.com</div>
+      <h3>Beauty Brand — Subscription-Heavy Commerce</h3>
+      <p>Subscription-first beauty brand. Restructured the subscription UX to lift repeat purchase rate and reduce voluntary cancellations. Klaviyo renewal and winback flows built from scratch.</p>
+      <div class="proof-result">Subscription UX · Klaviyo flows · Beauty vertical</div>
+    </div>
+    <div class="proof-card reveal">
+      <div class="proof-url">naadam.co</div>
+      <h3>DTC Brand — Loyalty &amp; Retention Engine</h3>
+      <p>Loyalty program architecture integrated with post-purchase email flows. Rewards visible, earnable, and actually redeemed — not buried in an account page nobody visits.</p>
+      <div class="proof-result">Loyalty integration · Post-purchase flows · Repeat revenue</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="reveal">
+    <div class="section-tag">Why Muhammad Waheed</div>
+    <h2 class="section-title">Not a theme installer.<br><em>A store architect.</em></h2>
+    <p class="section-body">The difference between a store that performs at month 12 and one that doesn't is how it was built underneath — not how it looks on launch day.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card reveal">
+      <div class="why-num">01</div>
+      <h3>Certified Shopify Expert — 15 Years</h3>
+      <p>Not a WordPress freelancer who "also does Shopify." I know the platform's real limits and real capabilities, and I build to both — no plugin stacking, no fragile workarounds.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">02</div>
+      <h3>Australian Market Experience</h3>
+      <p>Marais.com.au is live proof I understand Australian ecommerce — GST handling, local payment gateways, and audience behaviour that differs from US-centric Shopify playbooks.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">03</div>
+      <h3>Hair &amp; Beauty Vertical Knowledge</h3>
+      <p>Fiera Cosmetics and similar brands mean I already understand how beauty customers shop, what loyalty mechanics work in this category, and how subscription churn behaves.</p>
+    </div>
+    <div class="why-card reveal">
+      <div class="why-num">04</div>
+      <h3>Clean Code, Not App Stacking</h3>
+      <p>I build logic into the theme and use targeted integrations — keeping your store fast, maintainable, and not held hostage by third-party subscriptions that change pricing on you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer">
+  <div class="reveal">
+    <div class="section-tag">Included at no extra cost</div>
+    <h2 class="section-title">More value.<br><em>Same price.</em></h2>
+    <p class="section-body">Two commitments that most freelancers charge extra for — or simply don't offer.</p>
+  </div>
+  <div class="offer-grid">
+    <div class="offer-card reveal">
+      <span class="offer-badge">Free</span>
+      <span class="offer-icon">🕒</span>
+      <h3>30-Minute Strategy Call</h3>
+      <p>Before a single line of code, we review your approved homepage design together, confirm the trade pricing architecture, and align on every integration. No surprises in week four.</p>
+    </div>
+    <div class="offer-card reveal">
+      <span class="offer-badge">Free</span>
+      <span class="offer-icon">🛡️</span>
+      <h3>2 Months Free Maintenance</h3>
+      <p>Post-launch bugs, minor updates, and Klaviyo flow tweaks covered for 60 days. Your store doesn't end at handover — that's when it starts working for you.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec" id="cta">
+  <div class="section-tag reveal">One question before we start</div>
+  <h2 class="section-title reveal">Is salon trade pricing going through<br>customer account tags or a separate B2B portal?</h2>
+  <div class="question-box reveal">
+    <div class="qlabel">Why this question matters</div>
+    <p>That one decision shapes the entire theme architecture from day one. Answer it in our call, and we build from a structure that holds — not something we have to unpick and rebuild in week four.</p>
+  </div>
+  <a class="cta-big" href="mailto:waheed@example.com">Book Free 30-Min Call This Week →</a>
+  <p class="cta-note">No obligation · 30 minutes · Muhammad Waheed, Certified Shopify Expert · 190+ stores delivered</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    <div class="footer-logo-box">MW</div>
+    <span class="footer-logo-text">Muhammad Waheed — Certified Shopify Expert</span>
+  </div>
+  <p>Proposal for Hair Warehouse Australia · 2025</p>
+  <p>marais.com.au · fieracosmetics.com · naadam.co · 190+ stores</p>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.09 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
